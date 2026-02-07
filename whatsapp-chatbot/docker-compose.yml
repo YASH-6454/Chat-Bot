@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongo:27017/whatsapp_chatbot
+      - WHATSAPP_BUSINESS_ACCOUNT_ID=${WHATSAPP_BUSINESS_ACCOUNT_ID}
+      - WHATSAPP_PHONE_NUMBER_ID=${WHATSAPP_PHONE_NUMBER_ID}
+      - WHATSAPP_API_TOKEN=${WHATSAPP_API_TOKEN}
+      - WHATSAPP_WEBHOOK_VERIFY_TOKEN=${WHATSAPP_WEBHOOK_VERIFY_TOKEN}
+      - BUSINESS_NAME=${BUSINESS_NAME}
+      - BUSINESS_PHONE=${BUSINESS_PHONE}
+      - SUPPORT_EMAIL=${SUPPORT_EMAIL}
+    depends_on:
+      - mongo
+    networks:
+      - whatsapp-network
+
+  mongo:
+    image: mongo:6
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - whatsapp-network
+
+volumes:
+  mongo_data:
+
+networks:
+  whatsapp-network:
+    driver: bridge
